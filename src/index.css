@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --kidds-bg: #f3f8f4;
+  --kidds-surface: rgba(255, 255, 255, 0.82);
+  --kidds-surface-strong: rgba(255, 255, 255, 0.94);
+  --kidds-border: rgba(255, 255, 255, 0.88);
+  --kidds-border-subtle: rgba(12, 34, 22, 0.09);
+  --kidds-shadow: 0 12px 32px -12px rgba(6, 28, 16, 0.14), 0 2px 10px -2px rgba(22, 163, 74, 0.09);
+}
+
+.dark {
+  --kidds-bg: #050a07;
+  --kidds-surface: rgba(10, 22, 15, 0.78);
+  --kidds-surface-strong: rgba(7, 16, 11, 0.92);
+  --kidds-border: rgba(52, 211, 153, 0.15);
+  --kidds-border-subtle: rgba(255, 255, 255, 0.1);
+  --kidds-shadow: 0 14px 38px -16px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+html,
+body {
+  background-color: var(--kidds-bg);
+  font-family: var(--font-sans);
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+.kidds-canvas {
+  background-color: var(--kidds-bg);
+  background-image:
+    radial-gradient(ellipse 68% 55% at 14% 12%, rgba(22, 163, 74, 0.14), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 88% 16%, rgba(234, 179, 8, 0.11), transparent 64%),
+    radial-gradient(ellipse 56% 52% at 52% 94%, rgba(16, 185, 129, 0.1), transparent 65%);
+  background-attachment: fixed;
+}
+
+.dark .kidds-canvas {
+  background-color: #050a07;
+  background-image:
+    radial-gradient(ellipse 64% 48% at 14% 10%, rgba(22, 163, 74, 0.16), transparent 62%),
+    radial-gradient(ellipse 54% 46% at 88% 16%, rgba(202, 138, 4, 0.1), transparent 64%),
+    radial-gradient(ellipse 55% 45% at 50% 96%, rgba(5, 150, 105, 0.1), transparent 68%);
+  background-attachment: fixed;
+}
+
+.liquid-glass {
+  background-color: var(--kidds-surface);
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.06) 45%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--kidds-border-subtle);
+  box-shadow: var(--kidds-shadow);
+}
+
+.dark .liquid-glass {
+  background-color: var(--kidds-surface);
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(22, 163, 74, 0.02) 45%,
+    rgba(234, 179, 8, 0.02) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--kidds-shadow);
+}
+
+.liquid-glass-strong {
+  background-color: var(--kidds-surface-strong);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid var(--kidds-border-subtle);
+  box-shadow: var(--kidds-shadow);
+}
+
+.story-ring-gradient {
+  background: conic-gradient(from 135deg, #15803d, #22c55e, #84cc16, #eab308, #16a34a, #15803d);
+}
+
+.kidds-brand-gradient {
+  background: linear-gradient(135deg, #15803d 0%, #16a34a 52%, #65a30d 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Leaflet glass styling */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: #e2e8f0;
+  z-index: 1;
+}
+.dark .leaflet-container {
+  background: #0b1120;
+}
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  opacity: 0.7;
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+.dark .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.75) !important;
+  color: #cbd5e1 !important;
+}
+.dark .leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+@keyframes ripple-out {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+}
+
+.animate-ripple-slow {
+  animation: ripple-out 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ripple-slow,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
+}

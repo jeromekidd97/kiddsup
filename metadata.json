@@ -1,0 +1,6 @@
+{
+  "name": "Kiddsup",
+  "description": "Next-gen liquid-glass social networking and real-time messaging app combining private chats, voice/video calls, 24-hour stories, and interactive feeds.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

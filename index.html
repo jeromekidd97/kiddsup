@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kiddsup Uganda — Social, Events &amp; Messaging</title>
+    <meta
+      name="description"
+      content="Uganda-centered social networking, live Ugandan events, 24-hour stories, real-time messaging, music posts, camera filters, and voice/video calls."
+    />
+    <meta property="og:title" content="Kiddsup Uganda — Social, Events &amp; Messaging" />
+    <meta
+      property="og:description"
+      content="Connect across Uganda with real-time chats, live local event updates, stories with viewer insights, music posts, and camera studio filters."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#06140d" />
+    <link rel="icon" type="image/jpeg" href="/src/assets/images/kiddsup_banana_icon_1797633703867.jpg" />
+    <link rel="apple-touch-icon" href="/src/assets/images/kiddsup_banana_icon_1797633703867.jpg" />
+    <meta property="og:image" content="/src/assets/images/kiddsup_banana_icon_1797633703867.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('kiddsup-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-emerald-500/30 selection:text-slate-900 dark:selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
